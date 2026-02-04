@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valentine 💖</title>
+
+  <style>
+    :root{
+      --pink-1:#fff0f6;
+      --pink-2:#ffe3ef;
+      --pink-3:#ffb3d1;
+      --pink-4:#ff6aa9;
+      --text:#2b2b2b;
+      --card:#ffffffcc;
+      --shadow: 0 18px 50px rgba(0,0,0,.14);
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% 20%, var(--pink-2), transparent 60%),
+        radial-gradient(900px 600px at 80% 30%, #ffeaf3, transparent 55%),
+        radial-gradient(900px 600px at 50% 85%, #fff7fb, transparent 60%),
+        linear-gradient(180deg, var(--pink-1), #ffffff);
+      overflow:hidden;
+      padding:18px;
+    }
+
+    /* petits coeurs en fond */
+    .hearts{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.35;
+      filter: blur(.2px);
+    }
+    .heart{
+      position:absolute;
+      font-size:18px;
+      animation: floaty linear infinite;
+    }
+    @keyframes floaty{
+      from{ transform: translateY(20px); }
+      to{ transform: translateY(-120vh); }
+    }
+
+    .wrap{
+      width:min(650px, 96vw);
+      position:relative;
+    }
+
+    .card{
+      position:relative;
+      background:var(--card);
+      backdrop-filter: blur(10px);
+      border:1px solid #ffffffaa;
+      box-shadow: var(--shadow);
+      border-radius:22px;
+      padding:26px 22px;
+      text-align:center;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:6px 12px;
+      border-radius:999px;
+      background:linear-gradient(90deg, #ffe1f0, #fff);
+      border:1px solid #ffd0e6;
+      font-weight:600;
+      font-size:13px;
+      letter-spacing:.2px;
+    }
+
+    h1{
+      margin:14px 0 8px;
+      font-size:28px;
+      line-height:1.15;
+    }
+    .sub{
+      margin:0;
+      font-size:16px;
+      opacity:.85;
+    }
+
+    .btns{
+      margin-top:18px;
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      position:relative;
+      padding-top:8px;
+      min-height:64px; /* espace pour le bouton No quand il bouge */
+    }
+
+    button{
+      border:0;
+      padding:12px 18px;
+      border-radius:14px;
+      font-size:16px;
+      font-weight:700;
+      cursor:pointer;
+      transition: transform .08s ease, filter .15s ease;
+      user-select:none;
+    }
+    button:active{ transform: scale(.98); }
+    #yes{
+      background: linear-gradient(180deg, var(--pink-4), #ff3f93);
+      color:white;
+      box-shadow: 0 14px 26px rgba(255, 106, 169, .35);
+    }
+    #yes:hover{ filter: brightness(1.03); }
+
+    #no{
+      background: #ffffff;
+      color:#c2185b;
+      border: 2px solid #ffb7d6;
+      box-shadow: 0 10px 18px rgba(255, 179, 209, .25);
+      position:absolute; /* pour bouger */
+      left:50%;
+      transform: translateX(calc(-50% + 130px));
+      top:8px;
+    }
+
+    .hidden{ display:none; }
+
+    .yay h2{
+      margin:8px 0 6px;
+      font-size:32px;
+      letter-spacing:.2px;
+    }
+    .yay p{
+      margin:8px 0;
+      font-size:18px;
+    }
+
+    .video{
+      margin:16px auto 0;
+      border-radius:18px;
+      overflow:hidden;
+      aspect-ratio: 16 / 9;
+      width:100%;
+      max-width: 560px;
+      box-shadow: 0 16px 34px rgba(0,0,0,.12);
+      border: 1px solid #ffffffaa;
+    }
+    iframe{ width:100%; height:100%; border:0; }
+
+    .love{
+      margin-top:14px;
+      font-size:22px;
+      font-weight:800;
+      color:#d81b60;
+      text-shadow: 0 10px 26px rgba(216,27,96,.18);
+    }
+
+    .tiny{
+      margin-top:10px;
+      font-size:13px;
+      opacity:.7;
+    }
+
+    /* confettis coeurs */
+    .pop{
+      position:fixed;
+      left:0; top:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .pop span{
+      position:absolute;
+      font-size:18px;
+      animation: pop 1200ms ease-out forwards;
+    }
+    @keyframes pop{
+      0%{ transform: translate(0,0) scale(.8); opacity:0; }
+      10%{ opacity:1; }
+      100%{ transform: translate(var(--dx), var(--dy)) scale(1.4); opacity:0; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Fond coeurs -->
+  <div class="hearts" aria-hidden="true" id="bgHearts"></div>
+
+  <div class="wrap">
+    <div class="card">
+
+      <div id="screenQuestion">
+        <div class="badge">💗 bébé rose mode: ON</div>
+        <h1>Khanfoussi, will you be my valentine ?</h1>
+        <p class="sub">Choisis avec ton cœur (spoiler: le bouton No est timide 😼)</p>
+
+        <div class="btns" id="btnArea">
+          <button id="yes">Yes</button>
+          <button id="no">No</button>
+        </div>
+
+        <div class="tiny">Astuce: essaie de cliquer “No”…</div>
+      </div>
+
+      <div id="screenYes" class="hidden yay">
+        <div class="badge">✅ décision validée par l’univers</div>
+        <h2>💖 YAY!! 💖</h2>
+        <p><strong>best decision ever</strong></p>
+
+        <div class="video">
+          <iframe
+            src="https://www.youtube.com/embed/RQ68pL2E7Mw?autoplay=1&mute=0&loop=1&playlist=RQ68pL2E7Mw&controls=1&rel=0"
+            allow="autoplay; encrypted-media"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="love">I love you 💘</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="pop" id="pop" aria-hidden="true"></div>
+
+  <script>
+    // --- Génère des petits coeurs en fond ---
+    const bg = document.getElementById("bgHearts");
+    const heartChars = ["💗","💖","💘","💞","💕"];
+    const count = 26;
+
+    for(let i=0;i<count;i++){
+      const s = document.createElement("div");
+      s.className = "heart";
+      s.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+      s.style.left = Math.random()*100 + "vw";
+      s.style.top  = (20 + Math.random()*110) + "vh";
+      s.style.animationDuration = (6 + Math.random()*10) + "s";
+      s.style.animationDelay = (-Math.random()*10) + "s";
+      s.style.fontSize = (14 + Math.random()*16) + "px";
+      bg.appendChild(s);
+    }
+
+    // --- Boutons ---
+    const yes = document.getElementById("yes");
+    const no  = document.getElementById("no");
+    const q   = document.getElementById("screenQuestion");
+    const y   = document.getElementById("screenYes");
+    const btnArea = document.getElementById("btnArea");
+
+    // “No” s’échappe à l’approche du curseur ou au touch
+    function moveNo(){
+      const areaRect = btnArea.getBoundingClientRect();
+      const btnRect  = no.getBoundingClientRect();
+
+      // limites de mouvement dans la zone des boutons
+      const padding = 6;
+      const minX = padding;
+      const maxX = Math.max(padding, areaRect.width - btnRect.width - padding);
+      const minY = 6;
+      const maxY = Math.max(6, 46); // petite bande verticale
+
+      const x = minX + Math.random() * (maxX - minX);
+      const y = minY + Math.random() * (maxY - minY);
+
+      // position relative à btnArea (car le bouton est absolute dans .btns)
+      no.style.left = x + "px";
+      no.style.top  = y + "px";
+      no.style.transform = "none";
+    }
+
+    no.addEventListener("mouseenter", moveNo);
+    no.addEventListener("touchstart", (e) => { e.preventDefault(); moveNo(); }, {passive:false});
+    no.addEventListener("click", (e) => { e.preventDefault(); moveNo(); }); // au cas où
+
+    // --- Effet coeurs “confetti” quand Yes ---
+    const pop = document.getElementById("pop");
+    function heartPop(){
+      const emojis = ["💖","💘","💗","💕","💞"];
+      for(let i=0;i<18;i++){
+        const sp = document.createElement("span");
+        sp.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+        const x = 50 + (Math.random()*18 - 9);  // autour du centre
+        const y = 45 + (Math.random()*14 - 7);
+        sp.style.left = x + "vw";
+        sp.style.top  = y + "vh";
+        sp.style.setProperty("--dx", (Math.random()*260 - 130) + "px");
+        sp.style.setProperty("--dy", (-120 - Math.random()*220) + "px");
+        pop.appendChild(sp);
+        setTimeout(()=> sp.remove(), 1300);
+      }
+    }
+
+    yes.addEventListener("click", () => {
+      q.classList.add("hidden");
+      y.classList.remove("hidden");
+      heartPop();
+    });
+
+    // Position initiale du bouton No
+    moveNo();
+  </script>
+</body>
+</html>
